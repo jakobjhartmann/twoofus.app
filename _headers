@@ -9,6 +9,9 @@
   Cache-Control: no-cache
 
 # Family invite page: the code sits in the URL fragment only (never sent to the server).
+# NOTE: the site is served by GitHub Pages, which ignores this file. There, noindex and
+# no-referrer come from the <meta> tags in f/index.html and en/f/index.html, and caching is
+# GitHub's default. These rules only apply if the site moves to Cloudflare Pages or Netlify.
 /f/*
   Cache-Control: no-cache
   X-Robots-Tag: noindex
