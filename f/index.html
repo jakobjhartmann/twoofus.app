@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="de" data-default-lang="auto">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Deine Familie lädt dich ein &middot; TwoOfUs</title>
+<meta name="description" content="Deine Familie hat dich zu TwoOfUs eingeladen. Öffne den Link, um beizutreten.">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#2E1D2B">
+<link rel="icon" type="image/png" href="../appicon.png">
+<link rel="apple-touch-icon" href="../appicon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TwoOfUs">
+<meta property="og:title" content="Deine Familie lädt dich ein">
+<meta property="og:description" content="Öffne den Link, um der Familie bei TwoOfUs beizutreten.">
+<meta property="og:url" content="https://jakobjhartmann.github.io/twoofus.app/f/">
+<meta property="og:image" content="https://jakobjhartmann.github.io/twoofus.app/f/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Deine Familie lädt dich ein">
+<meta name="twitter:description" content="Öffne den Link, um der Familie bei TwoOfUs beizutreten.">
+<meta name="twitter:image" content="https://jakobjhartmann.github.io/twoofus.app/f/og.png">
+<!--
+	Family invite page: https://…/f/#F-K7QM-4XTP (core family) or #G-… (grandparents).
+	The code lives in the fragment only, so it never reaches the server or any log.
+	Self-contained like /d/: no CDNs, no fonts, no tracking, no requests.
+	en/f/index.html is this file with only lang, meta tags, icon paths and og image switched to English. Keep the two in sync.
+-->
+<style>
+/* Fonts: same system stacks as /d/ (New York/Georgia stand in for Newsreader, SF for the sans). */
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+	--serif:"New York","Iowan Old Style",Georgia,"Times New Roman",serif;
+	--sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,system-ui,sans-serif;
+	--mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
+	--dark-grad:linear-gradient(170deg,#6B4258,#4A2E42 55%,#2E1D2B);
+	--cream:#F6E7DC;
+	--ink:#3B2D26;
+	--ink2:#7C6E64;
+}
+html{min-height:100%}
+body{
+	min-height:100%;
+	font-family:var(--sans);
+	background:#2E1D2B;
+	color:var(--cream);
+	-webkit-font-smoothing:antialiased;
+	-webkit-tap-highlight-color:transparent;
+	-webkit-text-size-adjust:100%;
+}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--dark-grad)}
+.glow1,.glow2{position:fixed;z-index:-1;border-radius:50%;pointer-events:none}
+.glow1{left:-60px;top:120px;width:240px;height:240px;background:radial-gradient(circle,rgba(230,170,150,.20),transparent 70%)}
+.glow2{right:-50px;bottom:120px;width:220px;height:220px;background:radial-gradient(circle,rgba(200,140,160,.16),transparent 70%)}
+
+main{max-width:430px;margin:0 auto;
+	padding:calc(env(safe-area-inset-top,0px) + 64px) 24px calc(env(safe-area-inset-bottom,0px) + 40px)}
+.state{display:none;text-align:center}
+.state.show{display:block}
+
+.tile{width:64px;height:64px;border-radius:22px;background:linear-gradient(150deg,#D5764E,#B84E5F);
+	display:flex;align-items:center;justify-content:center;margin:0 auto 22px;
+	box-shadow:0 18px 34px -14px rgba(120,40,55,.55)}
+.kicker{font-size:12px;font-weight:700;letter-spacing:.18em;color:rgba(246,231,220,.62);margin-bottom:10px}
+h1{font-family:var(--serif);font-weight:600;font-size:30px;line-height:1.2}
+.lead{margin-top:12px;font-family:var(--serif);font-style:italic;font-size:18px;line-height:1.5;color:rgba(246,231,220,.82)}
+p.body{margin-top:12px;font-size:17px;line-height:1.55;color:rgba(246,231,220,.78)}
+
+/* primary action: same gradient pill as /d/ #openBtn */
+.openBtn{display:flex;min-height:54px;margin-top:28px;border-radius:999px;background:linear-gradient(150deg,#D5764E,#B84E5F);
+	align-items:center;justify-content:center;gap:10px;color:#FCEFE6;font-size:17px;font-weight:700;padding:0 24px;
+	text-decoration:none;box-shadow:0 14px 26px -10px rgba(120,40,55,.7)}
+.hint{margin-top:12px;font-size:15px;line-height:1.45;color:rgba(246,231,220,.66)}
+
+/* code card: same cream card as /d/ #card */
+.card{margin-top:30px;background:#FFFDF9;border-radius:22px;padding:20px 20px 18px;color:var(--ink);text-align:center;
+	box-shadow:0 18px 40px -18px rgba(0,0,0,.55)}
+.card .label{font-size:12px;font-weight:700;letter-spacing:.18em;color:#B99CA9}
+.code{font-family:var(--mono);font-size:34px;font-weight:600;letter-spacing:.06em;margin-top:8px;color:var(--ink);
+	white-space:nowrap;-webkit-user-select:all;user-select:all}
+.copyBtn{display:inline-flex;min-height:44px;margin-top:12px;padding:0 20px;border-radius:999px;align-items:center;gap:8px;
+	font-family:var(--sans);font-size:16px;font-weight:700;cursor:pointer;-webkit-appearance:none;appearance:none;
+	color:#B84E5F;background:#FFFDF9;border:1.5px solid rgba(184,78,95,.30)}
+.copyBtn.done{color:#5E8B5A;border-color:rgba(94,139,90,.4)}
+
+/* steps for people without the app */
+.steps{margin-top:30px;text-align:left}
+.steps h2{font-family:var(--serif);font-weight:600;font-size:21px;text-align:center;margin-bottom:14px}
+.steps ol{list-style:none;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:0 0 16px 46px;font-size:17px;line-height:1.5;color:rgba(246,231,220,.88)}
+.steps li::before{content:counter(s);position:absolute;left:0;top:-2px;width:32px;height:32px;border-radius:50%;
+	background:rgba(246,231,220,.14);color:var(--cream);font-weight:700;font-size:15px;
+	display:flex;align-items:center;justify-content:center}
+.storeLink{display:inline-flex;min-height:44px;align-items:center;font-size:17px;font-weight:700;color:#F3C6A8;text-decoration:underline;text-underline-offset:3px}
+
+.note{margin-top:22px;font-size:14px;line-height:1.5;color:rgba(246,231,220,.6)}
+a.home{display:inline-flex;margin-top:26px;min-height:48px;padding:0 26px;border-radius:999px;
+	align-items:center;font-size:16px;font-weight:700;text-decoration:none;background:rgba(246,231,220,.94);color:#5A3A35}
+.ghostHome{display:inline-flex;margin-top:18px;min-height:44px;align-items:center;font-size:15px;font-weight:600;color:rgba(246,231,220,.7);text-decoration:none}
+
+/* DE/EN toggle: identical to /d/ */
+#langToggle{position:fixed;z-index:100;
+	top:calc(env(safe-area-inset-top,0px) + 12px);
+	right:calc(env(safe-area-inset-right,0px) + 12px);
+	display:inline-flex;gap:2px;padding:3px;border-radius:999px;
+	background:rgba(246,231,220,.14);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+	font-family:var(--sans)}
+#langToggle button{appearance:none;-webkit-appearance:none;border:none;cursor:pointer;
+	font-family:inherit;font-weight:700;font-size:12px;letter-spacing:.04em;line-height:1;
+	padding:8px 11px;border-radius:999px;color:rgba(246,231,220,.72);background:transparent;
+	transition:background .2s ease,color .2s ease}
+#langToggle button[aria-pressed="true"]{background:rgba(246,231,220,.92);color:#5A3A35}
+@media (prefers-reduced-motion: reduce){#langToggle button{transition:none}}
+</style>
+</head>
+<body>
+<div class="glow1"></div><div class="glow2"></div>
+
+<div id="langToggle" role="group" aria-label="Language / Sprache">
+	<button type="button" data-lang="de" aria-label="Deutsch">DE</button>
+	<button type="button" data-lang="en" aria-label="English">EN</button>
+</div>
+
+<main aria-live="polite">
+	<!-- valid code -->
+	<section class="state" id="stateInvite">
+		<div class="tile" aria-hidden="true">
+			<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#FCEFE6" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><circle cx="9.5" cy="13.5" r="1.6"/><circle cx="14.5" cy="13.5" r="1.6"/><path d="M7.5 20v-1.5a2 2 0 0 1 4 0V20M12.5 20v-1.5a2 2 0 0 1 4 0V20"/></svg>
+		</div>
+		<div class="kicker" id="inviteKicker">EINLADUNG</div>
+		<h1 id="inviteTitle">Deine Familie lädt dich ein</h1>
+		<p class="lead" id="inviteLead">Jede Woche teilt ihr, wie es euch geht, und lest es zusammen in eurer Familienzeitung.</p>
+
+		<a class="openBtn" id="openBtn" href="#">
+			<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#FCEFE6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>
+			<span id="openBtnLabel">In TwoOfUs öffnen</span>
+		</a>
+		<p class="hint" id="openHint">Hast du TwoOfUs schon? Dann bist du mit einem Tipp beim Beitreten.</p>
+
+		<div class="card">
+			<div class="label" id="codeLabel">DEIN CODE</div>
+			<div class="code" id="codeText" translate="no"></div>
+			<button class="copyBtn" id="copyBtn" type="button">
+				<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>
+				<span id="copyBtnLabel">Code kopieren</span>
+			</button>
+		</div>
+
+		<div class="steps">
+			<h2 id="stepsTitle">Noch keine App? So geht’s</h2>
+			<ol>
+				<li><span id="step1">TwoOfUs kostenlos aus dem App Store laden.</span><br><a class="storeLink" id="storeLink" href="https://apps.apple.com/app/id6760221551">Im App Store laden</a></li>
+				<li id="step2">Die App öffnen, „Familie beitreten“ wählen und mit Apple anmelden.</li>
+				<li id="step3">„Ich habe einen Code“ tippen und den Code von oben eingeben.</li>
+			</ol>
+		</div>
+
+		<p class="note" id="privacyNote">Der Code steht nur in deinem Link. Diese Seite schickt ihn nirgendwohin. Gib ihn nur an deine Familie weiter.</p>
+		<a class="ghostHome home-link" href="https://jakobjhartmann.github.io/twoofus.app/">Mehr über TwoOfUs</a>
+	</section>
+
+	<!-- no fragment -->
+	<section class="state" id="stateLanding">
+		<div class="tile" aria-hidden="true">
+			<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#FCEFE6" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5h4v5"/></svg>
+		</div>
+		<h1 id="landingTitle">Hier öffnet sich eine Familieneinladung</h1>
+		<p class="body" id="landingBody">Dir hat jemand aus deiner Familie einen TwoOfUs-Link geschickt? Öffne ihn genau so, wie er in der Nachricht steht. Du kannst den Code auch direkt in der App eingeben: „Familie beitreten“, dann „Ich habe einen Code“.</p>
+		<a class="home home-link" href="https://jakobjhartmann.github.io/twoofus.app/">Mehr über TwoOfUs</a>
+	</section>
+
+	<!-- invalid code -->
+	<section class="state" id="stateError">
+		<div class="tile" aria-hidden="true">
+			<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#FCEFE6" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M12 12v3.5"/><path d="M12 18h.01"/></svg>
+		</div>
+		<h1 id="errorTitle">Hoppla, der Link ist nicht ganz vollständig</h1>
+		<p class="body" id="errorBody">Beim Kopieren geht manchmal ein Stück verloren. Öffne den Link genau so, wie er dir geschickt wurde, oder lass ihn dir noch einmal senden.</p>
+		<a class="home home-link" href="https://jakobjhartmann.github.io/twoofus.app/">Mehr über TwoOfUs</a>
+	</section>
+</main>
+
+<script>
+/*CORE-START*/
+/* Pure logic, no DOM. Kept between CORE-START/CORE-END so it can be extracted and run in Node
+   (extract the block, append `module.exports = FAM`, require it).
+   Port of CircleInviteCode.canonical (app, Shared/Circles/CircleIdentity.swift): separators are
+   stripped, everything else must be ASCII, then uppercased; exactly 9 chars, marker F (core family)
+   or G (grandparents), 8 chars from the invite alphabet. Look-alikes 0/O/1/I reject, never repair. */
+const FAM = (function () {
+	'use strict';
+	var ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+	var MARKERS = { F: 'inner', G: 'outer' };
+
+	function isSeparator(ch) {
+		var c = ch.codePointAt(0);
+		if (ch === '-' || c === 0x2212) return true;
+		if (c >= 0x2010 && c <= 0x2015) return true;
+		if (c === 0xFEFF) return false; /* zero-width no-break space is not a separator (matches Swift) */
+		if (c === 0x85) return true; /* NEL: Swift counts it as whitespace, JS \s does not */
+		return /^\s$/u.test(ch); /* any Unicode whitespace incl. NBSP */
+	}
+
+	/* canonical 9-char code ("FK7QM4XTP") or null */
+	function canonical(input) {
+		var chars = Array.from(String(input == null ? '' : input));
+		var kept = '';
+		for (var i = 0; i < chars.length; i++) {
+			var ch = chars[i];
+			if (isSeparator(ch)) continue;
+			if (ch.codePointAt(0) > 0x7F) return null; /* ASCII check BEFORE uppercasing */
+			kept += ch;
+		}
+		var s = kept.toUpperCase();
+		if (s.length !== 9 || !MARKERS[s.charAt(0)]) return null;
+		for (var j = 1; j < 9; j++) if (ALPHABET.indexOf(s.charAt(j)) < 0) return null;
+		return s;
+	}
+
+	/* "F-K7QM-4XTP" */
+	function display(code) {
+		var c = canonical(code);
+		return c ? c.charAt(0) + '-' + c.slice(1, 5) + '-' + c.slice(5, 9) : null;
+	}
+
+	function ring(code) {
+		var c = canonical(code);
+		return c ? MARKERS[c.charAt(0)] : null;
+	}
+
+	/* location.hash -> raw code text. Tolerates %-encoding (spaces arrive as %20) and an
+	   optional "code=" prefix. Never throws. */
+	function fragmentText(hash) {
+		var s = String(hash || '').replace(/^#/, '');
+		try { s = decodeURIComponent(s.replace(/\+/g, ' ')); } catch (e) { /* keep raw */ }
+		var m = /(?:^|[?&])code=([^&]*)/i.exec(s);
+		if (m) s = m[1];
+		return s.trim();
+	}
+
+	/* hash -> { state: 'landing' | 'error' | 'invite', code, display, ring, appURL } */
+	function parse(hash) {
+		var raw = fragmentText(hash);
+		if (!raw) return { state: 'landing' };
+		var c = canonical(raw);
+		if (!c) return { state: 'error' };
+		var d = display(c);
+		return { state: 'invite', code: c, display: d, ring: MARKERS[c.charAt(0)],
+			appURL: 'twoofus://f?code=' + encodeURIComponent(d) };
+	}
+
+	return { canonical: canonical, display: display, ring: ring, fragmentText: fragmentText, parse: parse };
+})();
+/*CORE-END*/
+</script>
+
+<script>
+(function () {
+	'use strict';
+	var $ = function (id) { return document.getElementById(id); };
+	var STORE = 'https://apps.apple.com/app/id6760221551';
+	var HOME = 'https://jakobjhartmann.github.io/twoofus.app/';
+
+	/* Visible copy follows the app's family rules: no partner words (CircleCopy.forbiddenFragments,
+	   substring match), button names exactly as in the app („Familie beitreten“, „Ich habe einen Code“). */
+	var I18N = {
+		de: {
+			docTitle: 'Deine Familie lädt dich ein · TwoOfUs',
+			metaDesc: 'Deine Familie hat dich zu TwoOfUs eingeladen. Öffne den Link, um beizutreten.',
+			kicker: 'EINLADUNG',
+			kickerOuter: 'EINLADUNG FÜR DIE GROSSELTERN',
+			title: 'Deine Familie lädt dich ein',
+			lead: 'Jede Woche teilt ihr, wie es euch geht, und lest es zusammen in eurer Familienzeitung.',
+			leadOuter: 'Ihr seht, was die Familie mit euch teilt, und könnt eure eigene Woche teilen.',
+			openBtn: 'In TwoOfUs öffnen',
+			openHint: 'Hast du TwoOfUs schon? Dann bist du mit einem Tipp beim Beitreten.',
+			codeLabel: 'DEIN CODE',
+			copy: 'Code kopieren',
+			copied: 'Kopiert',
+			copyFailed: 'Bitte abschreiben',
+			stepsTitle: 'Noch keine App? So geht’s',
+			step1: 'TwoOfUs kostenlos aus dem App Store laden.',
+			store: 'Im App Store laden',
+			step2: 'Die App öffnen, „Familie beitreten“ wählen und mit Apple anmelden.',
+			step3: '„Ich habe einen Code“ tippen und den Code von oben eingeben.',
+			note: 'Der Code steht nur in deinem Link. Diese Seite schickt ihn nirgendwohin. Gib ihn nur an deine Familie weiter.',
+			home: 'Mehr über TwoOfUs',
+			landingTitle: 'Hier öffnet sich eine Familieneinladung',
+			landingBody: 'Dir hat jemand aus deiner Familie einen TwoOfUs-Link geschickt? Öffne ihn genau so, wie er in der Nachricht steht. Du kannst den Code auch direkt in der App eingeben: „Familie beitreten“, dann „Ich habe einen Code“.',
+			errorTitle: 'Hoppla, der Link ist nicht ganz vollständig',
+			errorBody: 'Beim Kopieren geht manchmal ein Stück verloren. Öffne den Link genau so, wie er dir geschickt wurde, oder lass ihn dir noch einmal senden.'
+		},
+		en: {
+			docTitle: 'Your family invites you · TwoOfUs',
+			metaDesc: 'Your family invited you to TwoOfUs. Open the link to join.',
+			kicker: 'INVITATION',
+			kickerOuter: 'INVITATION FOR THE GRANDPARENTS',
+			title: 'Your family invites you',
+			lead: 'Every week you share how you’re doing and read it together in your family paper.',
+			leadOuter: 'You’ll see what the family shares with you, and you can share your own week.',
+			openBtn: 'Open in TwoOfUs',
+			openHint: 'Already have TwoOfUs? Then joining is one tap away.',
+			codeLabel: 'YOUR CODE',
+			copy: 'Copy code',
+			copied: 'Copied',
+			copyFailed: 'Please write it down',
+			stepsTitle: 'No app yet? Here’s how',
+			step1: 'Get TwoOfUs for free from the App Store.',
+			store: 'Get it on the App Store',
+			step2: 'Open the app, choose “Join a family” and sign in with Apple.',
+			step3: 'Tap “I have a code” and enter the code from above.',
+			note: 'The code is only in your link. This page doesn’t send it anywhere. Only give it to your family.',
+			home: 'More about TwoOfUs',
+			landingTitle: 'A family invitation opens here',
+			landingBody: 'Did someone in your family send you a TwoOfUs link? Open it exactly as it appears in the message. You can also enter the code in the app: “Join a family”, then “I have a code”.',
+			errorTitle: 'Oops, the link isn’t quite complete',
+			errorBody: 'Sometimes a piece gets lost when copying. Open the link exactly as it was sent to you, or ask to have it sent again.'
+		}
+	};
+
+	function detectLang() {
+		var s = null;
+		try { s = localStorage.getItem('lang'); } catch (e) { }
+		if (s === 'de' || s === 'en') return s;
+		var def = document.documentElement.getAttribute('data-default-lang');
+		if (def === 'de' || def === 'en') return def;
+		var n = '';
+		try { n = String(navigator.language || navigator.userLanguage || ''); } catch (e) { }
+		return n.toLowerCase().indexOf('en') === 0 ? 'en' : 'de';
+	}
+	var lang = detectLang();
+	var gInfo = { state: 'landing' };
+	var copyTimer = null;
+
+	function t(k) { return I18N[lang][k]; }
+	function setText(id, s) { var e = $(id); if (e) e.textContent = s; }
+
+	function render() {
+		document.documentElement.lang = lang;
+		document.title = t('docTitle');
+		var md = document.querySelector('meta[name="description"]');
+		if (md) md.setAttribute('content', t('metaDesc'));
+
+		var outer = gInfo.ring === 'outer';
+		setText('inviteKicker', t(outer ? 'kickerOuter' : 'kicker'));
+		setText('inviteTitle', t('title'));
+		setText('inviteLead', t(outer ? 'leadOuter' : 'lead'));
+		setText('openBtnLabel', t('openBtn'));
+		setText('openHint', t('openHint'));
+		setText('codeLabel', t('codeLabel'));
+		setText('copyBtnLabel', t('copy'));
+		$('copyBtn').classList.remove('done');
+		setText('stepsTitle', t('stepsTitle'));
+		setText('step1', t('step1'));
+		setText('storeLink', t('store'));
+		$('storeLink').href = STORE;
+		setText('step2', t('step2'));
+		setText('step3', t('step3'));
+		setText('privacyNote', t('note'));
+		setText('landingTitle', t('landingTitle'));
+		setText('landingBody', t('landingBody'));
+		setText('errorTitle', t('errorTitle'));
+		setText('errorBody', t('errorBody'));
+		Array.prototype.forEach.call(document.querySelectorAll('a.home-link'), function (a) {
+			a.textContent = t('home');
+			a.href = HOME + (lang === 'en' ? 'en/' : '');
+		});
+		Array.prototype.forEach.call(document.querySelectorAll('#langToggle button'), function (b) {
+			b.setAttribute('aria-pressed', b.getAttribute('data-lang') === lang ? 'true' : 'false');
+		});
+	}
+
+	function show(stateId) {
+		['stateInvite', 'stateLanding', 'stateError'].forEach(function (id) {
+			$(id).classList.toggle('show', id === stateId);
+		});
+	}
+
+	/* Only the validated, canonical code ever reaches the DOM or the app link (textContent, never innerHTML). */
+	function load() {
+		gInfo = FAM.parse(location.hash);
+		if (gInfo.state === 'invite') {
+			$('codeText').textContent = gInfo.display;
+			/* custom scheme: there is no associated-domains entitlement, so no universal link */
+			$('openBtn').href = gInfo.appURL;
+			show('stateInvite');
+		} else {
+			$('codeText').textContent = '';
+			$('openBtn').href = '#';
+			show(gInfo.state === 'error' ? 'stateError' : 'stateLanding');
+		}
+		render();
+	}
+
+	function fallbackCopy(text) {
+		var ta = document.createElement('textarea');
+		ta.value = text;
+		ta.setAttribute('readonly', '');
+		ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
+		document.body.appendChild(ta);
+		ta.select(); ta.setSelectionRange(0, text.length);
+		var ok = false;
+		try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+		document.body.removeChild(ta);
+		return ok;
+	}
+
+	function copyFeedback(ok) {
+		setText('copyBtnLabel', t(ok ? 'copied' : 'copyFailed'));
+		$('copyBtn').classList.toggle('done', ok);
+		if (!ok) {
+			/* select the code so it can be copied by hand */
+			try { var r = document.createRange(); r.selectNodeContents($('codeText'));
+				var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r); } catch (e) { }
+		}
+		clearTimeout(copyTimer);
+		copyTimer = setTimeout(function () { setText('copyBtnLabel', t('copy')); $('copyBtn').classList.remove('done'); }, 2200);
+	}
+
+	$('copyBtn').addEventListener('click', function () {
+		if (gInfo.state !== 'invite') return;
+		var text = gInfo.display;
+		if (navigator.clipboard && navigator.clipboard.writeText) {
+			navigator.clipboard.writeText(text).then(function () { copyFeedback(true); },
+				function () { copyFeedback(fallbackCopy(text)); });
+		} else {
+			copyFeedback(fallbackCopy(text));
+		}
+	});
+
+	Array.prototype.forEach.call(document.querySelectorAll('#langToggle button'), function (b) {
+		b.addEventListener('click', function () {
+			lang = b.getAttribute('data-lang') === 'en' ? 'en' : 'de';
+			try { localStorage.setItem('lang', lang); } catch (e) { }
+			render();
+		});
+	});
+
+	window.addEventListener('hashchange', load);
+	load();
+})();
+</script>
+</body>
+</html>
