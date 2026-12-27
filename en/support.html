@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="apple-itunes-app" content="app-id=6760221551">
 <title>Support &middot; TwoOfUs: Together</title>
-<meta name="description" content="Help and frequently asked questions for the TwoOfUs iOS app: widgets, pairing, the flower card, Weekly Check-ins, the compliments jar, location and privacy.">
+<meta name="description" content="Help and frequently asked questions for the TwoOfUs iOS app: connecting, widgets, the flower card, check-ins, the jar, location and privacy.">
 <meta property="og:title" content="Support · TwoOfUs: Together">
 <meta property="og:description" content="Answers about pairing, widgets, check-ins and privacy in TwoOfUs &mdash; and a direct line to support.">
 <meta property="og:url" content="https://jakobjhartmann.github.io/twoofus.app/en/support.html">
@@ -74,7 +74,23 @@
       "name": "How do I connect with my partner?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "One of you generates an invite code in the format XXXX-XXXX. Share it with your partner, who enters it in their app. Once the code is accepted, your devices are paired and your widgets start syncing."
+        "text": "One of you taps “Create invitation” and sends the message with the code. The other gets the app, signs in with their own Apple ID, taps “Connect with partner now” and enters the code. It has eight characters, no hyphen, and is valid for 3 days. The easiest way is to copy the whole message: the Paste button next to the code field picks out the code for you. You both need iCloud. If you invited each other, one of you enters the other’s code and taps “Withdraw and continue”."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "New iPhone or deleted the app: is everything gone?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Sign in with the same Apple ID and the same iCloud account. TwoOfUs finds your partner and your shared content again. Your gift ideas, private countdown notes and “Our photo” are stored only on your iPhone, so they only come back from a backup."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens when we unlink?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nobody gets a notification. Your dates, photos and check-ins are stored in the iCloud of whoever created the invitation, and they stay there. If that person unlinks, they also disappear from their iPhone but can be restored with a new invitation. The other one can no longer reach them after unlinking. Whoever didn’t unlink reads on “Today” the next time they open the app that you’re no longer connected. Everything is deleted for good only with “Unlink and delete shared data”, or when the person who sent the invitation deletes their account."
       }
     },
     {
@@ -90,7 +106,7 @@
       "name": "My Distance widget shows nothing. Why?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The Distance widget needs location permission to work out how far apart you are. Open Settings → TwoOfUs → Location and make sure access is allowed. Both partners need location enabled for the distance to appear."
+        "text": "The Distance widget needs both of your locations. On each iPhone, open “Distance” in the app and tap “Use location”. If it still shows nothing, check in iOS under Settings → Privacy & Security → Location Services → TwoOfUs that access is allowed."
       }
     },
     {
@@ -114,7 +130,7 @@
       "name": "What is the flower card?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The flower card is a date invitation you unwrap: you choose a date idea, write a card, tie a bouquet from flowers, paper and ribbon, and send it off. Your partner unwraps the bouquet in the app and finds your card inside. They can accept or suggest a different time; TwoOfUs converts the times into both time zones automatically. Accepted dates can be added to your iOS calendar, and the countdown starts on its own."
+        "text": "The flower card is a date invitation you unwrap: you choose a date idea, write a card, tie a bouquet from flowers, paper and ribbon, and send it off. Your partner unwraps the bouquet in the app and finds your card inside. They can accept or suggest a different time; TwoOfUs converts the times into both time zones automatically. Accepted dates can be added to your iOS calendar, and the countdown starts on its own. If your partner can’t make it, the date stays marked under “Planned” until its day, and you can suggest a new one right there."
       }
     },
     {
@@ -127,6 +143,14 @@
     },
     {
       "@type": "Question",
+      "name": "Where do I find our earlier check-ins?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The day after your check-in it’s on “Today”: one tap, and you can read your answers again. All earlier ones are in the Jar tab under “Your history”. It lists the ten newest, and “Show all …” takes you back to your very first. Both are available from version 1.12."
+      }
+    },
+    {
+      "@type": "Question",
       "name": "When does the app remind me about the check-in?",
       "acceptedAnswer": {
         "@type": "Answer",
@@ -135,10 +159,10 @@
     },
     {
       "@type": "Question",
-      "name": "What is the compliments jar?",
+      "name": "What is the jar?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A shared jar for the loveliest lines from your check-ins. When your partner writes something that deserves to stay, you drop it in with “Add to jar”. Later, either of you can draw a slip and read it again, any time. Skipped check-in weeks are fine — the jar keeps filling anyway."
+        "text": "A shared jar for the kind lines from your check-ins. Once you have both answered, the app drops in the line your partner wrote about you on its own. If you don’t want one in the jar, open the check-in, tap “In the jar” and then “Remove from the jar”. You can both draw a note any time. Skipped check-ins are fine, the jar keeps filling anyway."
       }
     },
     {
@@ -167,10 +191,18 @@
     },
     {
       "@type": "Question",
+      "name": "What does the eye at the top right do?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It turns privacy mode on and off, only on your iPhone. The app then blurs what nobody else should read, such as messages, check-in answers, dates and gifts, and from version 1.12 also the distance, the partner clock and the numbers on the jar. The widgets on your Home and Lock Screen still show everything."
+      }
+    },
+    {
+      "@type": "Question",
       "name": "Where does the sky on “Today” come from?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The app calculates it right on your iPhone from the cities you chose in the app: the sun’s position, sunrise and sunset, twilight and the moon phase – for you and for your partner. No extra data is collected or sent for this. If your partner hasn’t set a city yet, the app shows only your sky."
+        "text": "The app calculates it right on your iPhone from both of your locations: the sun’s position, sunrise and sunset, twilight and the moon phase – for you and for your partner. No extra data is collected or sent for this. To see both skies, each of you opens “Distance” in the app once and taps “Use location”. While one is missing, the app shows only one sky."
       }
     },
     {
@@ -183,10 +215,10 @@
     },
     {
       "@type": "Question",
-      "name": "What’s inside an invitation link?",
+      "name": "What’s inside the link of a date invitation?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "When you share an invitation as a link, the invitation data is encoded in the link fragment — the part after the #. That fragment never leaves the browser and isn’t sent to any server. Only someone who has the link can read the invitation. After the date, the invitation page no longer shows it, but the link itself still contains the data. So only share it with your partner."
+        "text": "When you share a date invitation as a link, the invitation data is encoded in the link fragment, the part after the #. That fragment never leaves the browser and isn’t sent to any server. Only someone who has the link can read the invitation. After the date, the invitation page no longer shows it, but the link itself still contains the data. So only share it with your partner. There is no link for connecting your iPhones, that’s what the code is for."
       }
     },
     {
@@ -202,7 +234,7 @@
       "name": "How do I sign out or delete our data?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "In the app under Settings → Account → “Delete Account”. This signs you out and resets the app data on your device. If you created the invitation, the app also deletes your shared data in your iCloud: in version 1.7 only while you are still connected, from version 1.8 always. If you joined with a code, your access ends; from version 1.8 your profile and location record is deleted as well. You can also delete data in your own iCloud at any time in iOS: Settings → [your name] → iCloud → Manage Storage → TwoOfUs. We have no access to your iCloud data. If you have questions, jakobsworld@web.de is happy to help; the details are in the privacy policy."
+        "text": "In the app under Settings → Account → “Delete account”. This signs you out and resets the app data on your device. If you created the invitation, the app also deletes your shared data in your iCloud: in version 1.7 only while you are still connected, from version 1.8 always. If you joined with a code, your access ends; from version 1.8 your profile and location record is deleted as well. You can also delete data in your own iCloud at any time in iOS: Settings → [your name] → iCloud → Manage Storage → TwoOfUs. We have no access to your iCloud data. If you have questions, jakobsworld@web.de is happy to help; the details are in the privacy policy."
       }
     },
     {
@@ -271,7 +303,17 @@
 
     <div class="card faq-item">
       <button class="faq-q" aria-expanded="false">How do I connect with my partner?<span class="faq-toggle" aria-hidden="true">+</span></button>
-      <div class="faq-a"><p>One of you generates an invite code in the format <code>XXXX-XXXX</code>. Share it with your partner, who enters it in their app. Once the code is accepted, your devices are paired and your widgets start syncing.</p></div>
+      <div class="faq-a"><p>One of you taps <strong>&ldquo;Create invitation&rdquo;</strong> and sends the message with the code. The other gets the app, signs in with their own Apple ID, taps <strong>&ldquo;Connect with partner now&rdquo;</strong> and enters the code. It has eight characters, no hyphen, and is valid for 3&nbsp;days. The easiest way is to copy the whole message: the Paste button next to the code field picks out the code for you. You both need iCloud. If you invited each other, one of you enters the other&rsquo;s code and taps &ldquo;Withdraw and continue&rdquo;.</p></div>
+    </div>
+
+    <div class="card faq-item">
+      <button class="faq-q" aria-expanded="false">New iPhone or deleted the app: is everything gone?<span class="faq-toggle" aria-hidden="true">+</span></button>
+      <div class="faq-a"><p>No. Sign in with <strong>the same Apple ID</strong> and <strong>the same iCloud account</strong>. TwoOfUs finds your partner and your shared content again. Your gift ideas, private countdown notes and &ldquo;Our photo&rdquo; are stored only on your iPhone, so they only come back from a backup.</p></div>
+    </div>
+
+    <div class="card faq-item">
+      <button class="faq-q" aria-expanded="false">What happens when we unlink?<span class="faq-toggle" aria-hidden="true">+</span></button>
+      <div class="faq-a"><p>Nobody gets a notification. Your dates, photos and check-ins are stored in the iCloud of whoever created the invitation, and they stay there. If that person unlinks, they also disappear from their iPhone but can be restored with a new invitation. The other one can no longer reach them after unlinking. Whoever didn&rsquo;t unlink reads on &ldquo;Today&rdquo; the next time they open the app that you&rsquo;re no longer connected. Everything is deleted for good only with <strong>&ldquo;Unlink and delete shared data&rdquo;</strong>, or when the person who sent the invitation deletes their account.</p></div>
     </div>
 
     <div class="card faq-item">
@@ -281,7 +323,7 @@
 
     <div class="card faq-item">
       <button class="faq-q" aria-expanded="false">My Distance widget shows nothing. Why?<span class="faq-toggle" aria-hidden="true">+</span></button>
-      <div class="faq-a"><p>The Distance widget needs <strong>location permission</strong> to work out how far apart you are. Open <strong>Settings &rarr; TwoOfUs &rarr; Location</strong> and make sure access is allowed. Both partners need location enabled for the distance to appear.</p></div>
+      <div class="faq-a"><p>The Distance widget needs both of your locations. On each iPhone, open <strong>&ldquo;Distance&rdquo;</strong> in the app and tap <strong>&ldquo;Use location&rdquo;</strong>. If it still shows nothing, check in iOS under <strong>Settings &rarr; Privacy &amp; Security &rarr; Location Services &rarr; TwoOfUs</strong> that access is allowed.</p></div>
     </div>
 
     <div class="card faq-item">
@@ -296,7 +338,7 @@
 
     <div class="card faq-item">
       <button class="faq-q" aria-expanded="false">What is the flower card?<span class="faq-toggle" aria-hidden="true">+</span></button>
-      <div class="faq-a"><p>The <strong>flower card</strong> is a date invitation you unwrap: you choose a date idea, write a card, tie a bouquet from flowers, paper and ribbon, and send it off. Your partner unwraps the bouquet in the app and finds your card inside. They can accept or suggest a different time; TwoOfUs converts the times into both time zones automatically. Accepted dates can be added to your iOS calendar, and the countdown starts on its own.</p></div>
+      <div class="faq-a"><p>The <strong>flower card</strong> is a date invitation you unwrap: you choose a date idea, write a card, tie a bouquet from flowers, paper and ribbon, and send it off. Your partner unwraps the bouquet in the app and finds your card inside. They can accept or suggest a different time; TwoOfUs converts the times into both time zones automatically. Accepted dates can be added to your iOS calendar, and the countdown starts on its own. If your partner can&rsquo;t make it, the date stays marked under &ldquo;Planned&rdquo; until its day, and you can suggest a new one right there.</p></div>
     </div>
 
     <div class="card faq-item">
@@ -305,13 +347,18 @@
     </div>
 
     <div class="card faq-item">
+      <button class="faq-q" aria-expanded="false">Where do I find our earlier check-ins?<span class="faq-toggle" aria-hidden="true">+</span></button>
+      <div class="faq-a"><p>The day after your check-in it&rsquo;s on <strong>&ldquo;Today&rdquo;</strong>: one tap, and you can read your answers again. All earlier ones are in the <strong>Jar</strong> tab under &ldquo;Your history&rdquo;. It lists the ten newest, and &ldquo;Show all &hellip;&rdquo; takes you back to your very first. Both are available from version 1.12.</p></div>
+    </div>
+
+    <div class="card faq-item">
       <button class="faq-q" aria-expanded="false">When does the app remind me about the check-in?<span class="faq-toggle" aria-hidden="true">+</span></button>
       <div class="faq-a"><p>On a check-in day the app reminds you in the morning (if you like) and at your chosen time. With <strong>Extra reminders</strong> (on by default) you also get reminders at noon, 4, 6, 9 and 10&nbsp;pm &ndash; up to 7 in total, but only while you haven&rsquo;t sent yours yet. From 8&nbsp;pm they arrive as time-sensitive notifications, so they also come through a Focus. If your partner has already answered, you also get &ldquo;&hellip; already answered &ndash; your turn&rdquo; (from version 1.10, when you both have 1.10). As soon as you submit, that day goes quiet. You can turn off Extra reminders in the check-in settings; then you only get the morning and evening ones.</p></div>
     </div>
 
     <div class="card faq-item">
-      <button class="faq-q" aria-expanded="false">What is the compliments jar?<span class="faq-toggle" aria-hidden="true">+</span></button>
-      <div class="faq-a"><p>A shared jar for the loveliest lines from your check-ins. When your partner writes something that deserves to stay, you drop it in with <strong>&ldquo;Add to jar&rdquo;</strong>. Later, either of you can draw a slip and read it again, any time. Skipped check-in weeks are fine &mdash; the jar keeps filling anyway.</p></div>
+      <button class="faq-q" aria-expanded="false">What is the jar?<span class="faq-toggle" aria-hidden="true">+</span></button>
+      <div class="faq-a"><p>A shared jar for the kind lines from your check-ins. Once you have both answered, the app drops in the line your partner wrote about you <strong>on its own</strong>. If you don&rsquo;t want one in the jar, open the check-in, tap &ldquo;In the jar&rdquo; and then &ldquo;Remove from the jar&rdquo;. You can both draw a note any time. Skipped check-ins are fine, the jar keeps filling anyway.</p></div>
     </div>
 
     <div class="card faq-item">
@@ -330,8 +377,13 @@
     </div>
 
     <div class="card faq-item">
+      <button class="faq-q" aria-expanded="false">What does the eye at the top right do?<span class="faq-toggle" aria-hidden="true">+</span></button>
+      <div class="faq-a"><p>It turns <strong>privacy mode</strong> on and off, only on your iPhone. The app then blurs what nobody else should read, such as messages, check-in answers, dates and gifts, and from version 1.12 also the distance, the partner clock and the numbers on the jar. The widgets on your Home and Lock Screen still show everything.</p></div>
+    </div>
+
+    <div class="card faq-item">
       <button class="faq-q" aria-expanded="false">Where does the sky on &ldquo;Today&rdquo; come from?<span class="faq-toggle" aria-hidden="true">+</span></button>
-      <div class="faq-a"><p>The app calculates it right on your iPhone from the cities you chose in the app: the sun&rsquo;s position, sunrise and sunset, twilight and the moon phase &ndash; for you and for your partner. No extra data is collected or sent for this. If your partner hasn&rsquo;t set a city yet, the app shows only your sky.</p></div>
+      <div class="faq-a"><p>The app calculates it right on your iPhone from both of your locations: the sun&rsquo;s position, sunrise and sunset, twilight and the moon phase &ndash; for you and for your partner. No extra data is collected or sent for this. To see both skies, each of you opens &ldquo;Distance&rdquo; in the app once and taps <strong>&ldquo;Use location&rdquo;</strong>. While one is missing, the app shows only one sky.</p></div>
     </div>
 
     <div class="card faq-item">
@@ -340,8 +392,8 @@
     </div>
 
     <div class="card faq-item">
-      <button class="faq-q" aria-expanded="false">What&rsquo;s inside an invitation link?<span class="faq-toggle" aria-hidden="true">+</span></button>
-      <div class="faq-a"><p>When you share an invitation as a link, the invitation data is encoded in the link fragment &mdash; the part after the <code>#</code>. That fragment never leaves the browser and isn&rsquo;t sent to any server. Only someone who has the link can read the invitation. After the date, the invitation page no longer shows it, but the link itself still contains the data. So only share it with your partner.</p></div>
+      <button class="faq-q" aria-expanded="false">What&rsquo;s inside the link of a date invitation?<span class="faq-toggle" aria-hidden="true">+</span></button>
+      <div class="faq-a"><p>When you share a date invitation as a link, the invitation data is encoded in the link fragment, the part after the <code>#</code>. That fragment never leaves the browser and isn&rsquo;t sent to any server. Only someone who has the link can read the invitation. After the date, the invitation page no longer shows it, but the link itself still contains the data. So only share it with your partner. There is no link for connecting your iPhones, that&rsquo;s what the code is for.</p></div>
     </div>
 
     <div class="card faq-item">
@@ -351,7 +403,7 @@
 
     <div class="card faq-item">
       <button class="faq-q" aria-expanded="false">How do I sign out or delete our data?<span class="faq-toggle" aria-hidden="true">+</span></button>
-      <div class="faq-a"><p>In the app under <strong>Settings &rarr; Account &rarr; &ldquo;Delete Account&rdquo;</strong>. This signs you out and resets the app data on your device. If you created the invitation, the app also deletes your shared data in your iCloud: in version 1.7 only while you are still connected, from version 1.8 always. If you joined with a code, your access ends; from version 1.8 your profile and location record is deleted as well. You can also delete data in your own iCloud at any time in iOS: <strong>Settings &rarr; [your name] &rarr; iCloud &rarr; Manage Storage &rarr; TwoOfUs</strong>. We have no access to your iCloud data. If you have questions, <a href="mailto:jakobsworld@web.de?subject=TwoOfUs%20Support">jakobsworld@web.de</a> is happy to help; the details are in the <a href="privacy.html">privacy policy</a>.</p></div>
+      <div class="faq-a"><p>In the app under <strong>Settings &rarr; Account &rarr; &ldquo;Delete account&rdquo;</strong>. This signs you out and resets the app data on your device. If you created the invitation, the app also deletes your shared data in your iCloud: in version 1.7 only while you are still connected, from version 1.8 always. If you joined with a code, your access ends; from version 1.8 your profile and location record is deleted as well. You can also delete data in your own iCloud at any time in iOS: <strong>Settings &rarr; [your name] &rarr; iCloud &rarr; Manage Storage &rarr; TwoOfUs</strong>. We have no access to your iCloud data. If you have questions, <a href="mailto:jakobsworld@web.de?subject=TwoOfUs%20Support">jakobsworld@web.de</a> is happy to help; the details are in the <a href="privacy.html">privacy policy</a>.</p></div>
     </div>
 
     <div class="card faq-item">
