@@ -63,27 +63,27 @@ main{max-width:430px;margin:0 auto;
 .tile{width:64px;height:64px;border-radius:22px;background:linear-gradient(150deg,#D5764E,#B84E5F);
 	display:flex;align-items:center;justify-content:center;margin:0 auto 22px;
 	box-shadow:0 18px 34px -14px rgba(120,40,55,.55)}
-.kicker{font-size:12px;font-weight:700;letter-spacing:.18em;color:rgba(246,231,220,.62);margin-bottom:10px}
+.kicker{font-size:12px;font-weight:700;letter-spacing:.18em;color:rgba(246,231,220,.85);margin-bottom:10px}
 h1{font-family:var(--serif);font-weight:600;font-size:30px;line-height:1.2}
 .lead{margin-top:12px;font-family:var(--serif);font-style:italic;font-size:18px;line-height:1.5;color:rgba(246,231,220,.82)}
-p.body{margin-top:12px;font-size:17px;line-height:1.55;color:rgba(246,231,220,.78)}
+p.body{margin-top:12px;font-size:17px;line-height:1.55;color:rgba(246,231,220,.85)}
 
-/* primary action: same gradient pill as /d/ #openBtn */
-.openBtn{display:flex;min-height:54px;margin-top:28px;border-radius:999px;background:linear-gradient(150deg,#D5764E,#B84E5F);
+/* primary action: the pill of /d/ #openBtn, darker so its label reaches 4.5:1 everywhere */
+.openBtn{display:flex;min-height:54px;margin-top:28px;border-radius:999px;background:linear-gradient(150deg,#B0502D,#9C3F50);
 	align-items:center;justify-content:center;gap:10px;color:#FCEFE6;font-size:17px;font-weight:700;padding:0 24px;
 	text-decoration:none;box-shadow:0 14px 26px -10px rgba(120,40,55,.7)}
-.hint{margin-top:12px;font-size:15px;line-height:1.45;color:rgba(246,231,220,.66)}
+.hint{margin-top:12px;font-size:15px;line-height:1.45;color:rgba(246,231,220,.85)}
 
 /* code card: same cream card as /d/ #card */
 .card{margin-top:30px;background:#FFFDF9;border-radius:22px;padding:20px 20px 18px;color:var(--ink);text-align:center;
 	box-shadow:0 18px 40px -18px rgba(0,0,0,.55)}
-.card .label{font-size:12px;font-weight:700;letter-spacing:.18em;color:#B99CA9}
+.card .label{font-size:12px;font-weight:700;letter-spacing:.18em;color:#8A6675}
 .code{font-family:var(--mono);font-size:34px;font-weight:600;letter-spacing:.06em;margin-top:8px;color:var(--ink);
 	white-space:nowrap;-webkit-user-select:all;user-select:all}
 .copyBtn{display:inline-flex;min-height:44px;margin-top:12px;padding:0 20px;border-radius:999px;align-items:center;gap:8px;
 	font-family:var(--sans);font-size:16px;font-weight:700;cursor:pointer;-webkit-appearance:none;appearance:none;
 	color:#B84E5F;background:#FFFDF9;border:1.5px solid rgba(184,78,95,.30)}
-.copyBtn.done{color:#5E8B5A;border-color:rgba(94,139,90,.4)}
+.copyBtn.done{color:#4C7A48;border-color:rgba(76,122,72,.4)}
 
 /* steps for people without the app */
 .steps{margin-top:30px;text-align:left}
@@ -95,21 +95,23 @@ p.body{margin-top:12px;font-size:17px;line-height:1.55;color:rgba(246,231,220,.7
 	display:flex;align-items:center;justify-content:center}
 .storeLink{display:inline-flex;min-height:44px;align-items:center;font-size:17px;font-weight:700;color:#F3C6A8;text-decoration:underline;text-underline-offset:3px}
 
-.note{margin-top:22px;font-size:14px;line-height:1.5;color:rgba(246,231,220,.6)}
-.stale{margin-top:10px;font-size:15px;line-height:1.45;color:rgba(246,231,220,.72)}
+.note{margin-top:22px;font-size:14px;line-height:1.5;color:rgba(246,231,220,.85)}
+.stale{margin-top:10px;font-size:15px;line-height:1.45;color:rgba(246,231,220,.85)}
 .stale a{color:#F3C6A8;font-weight:700;text-underline-offset:3px}
-.steps.nudge{outline:2px solid rgba(243,198,168,.55);outline-offset:10px;border-radius:14px}
 .storeRow{margin-top:18px}
 noscript p{margin-top:14px;font-size:17px;line-height:1.55;color:rgba(246,231,220,.82)}
 
 /* Grandparents' code (SPEC rule 8: information never below 17 pt for grandparents) */
-body.grand .kicker,body.grand .card .label{font-size:14px}
-body.grand .hint,body.grand .stale,body.grand .note{font-size:17px}
+body.grand .kicker,body.grand .card .label,body.grand .hint,body.grand .stale,body.grand .note,body.grand .ghostHome{font-size:17px}
+body.grand .kicker,body.grand .card .label{letter-spacing:.08em}
 body.grand .lead{font-size:20px}
 body.grand .openBtn{min-height:64px;font-size:21px}
 a.home{display:inline-flex;margin-top:26px;min-height:48px;padding:0 26px;border-radius:999px;
 	align-items:center;font-size:16px;font-weight:700;text-decoration:none;background:rgba(246,231,220,.94);color:#5A3A35}
-.ghostHome{display:inline-flex;margin-top:18px;min-height:44px;align-items:center;font-size:15px;font-weight:600;color:rgba(246,231,220,.7);text-decoration:none}
+.ghostHome{display:inline-flex;margin-top:18px;min-height:44px;align-items:center;font-size:15px;font-weight:600;color:rgba(246,231,220,.85);text-decoration:none}
+
+/* heard, not seen */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;-webkit-user-select:none;user-select:none}
 
 /* DE/EN toggle: identical to /d/ */
 #langToggle{position:fixed;z-index:100;
@@ -134,7 +136,7 @@ a.home{display:inline-flex;margin-top:26px;min-height:48px;padding:0 26px;border
 	<button type="button" data-lang="en" aria-label="English">EN</button>
 </div>
 
-<main aria-live="polite">
+<main>
 	<!-- valid code -->
 	<section class="state" id="stateInvite">
 		<div class="tile" aria-hidden="true">
@@ -153,11 +155,13 @@ a.home{display:inline-flex;margin-top:26px;min-height:48px;padding:0 26px;border
 
 		<div class="card">
 			<div class="label" id="codeLabel">DEIN CODE</div>
-			<div class="code" id="codeText" translate="no"></div>
+			<div class="code" id="codeText" translate="no" aria-hidden="true"></div>
+			<p class="vh" id="codeSpoken" translate="no"></p>
 			<button class="copyBtn" id="copyBtn" type="button">
 				<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>
 				<span id="copyBtnLabel">Code kopieren</span>
 			</button>
+			<p class="vh" id="copyStatus" role="status"></p>
 		</div>
 
 		<div class="steps" id="steps">
@@ -408,11 +412,13 @@ const FAM = (function () {
 		gInfo = FAM.parse(location.hash);
 		if (gInfo.state === 'invite') {
 			$('codeText').textContent = gInfo.display;
+			$('codeSpoken').textContent = gInfo.code.split('').join(' '); /* letter by letter, like the app */
 			/* custom scheme: there is no associated-domains entitlement, so no universal link */
 			$('openBtn').href = gInfo.appURL;
 			show('stateInvite');
 		} else {
 			$('codeText').textContent = '';
+			$('codeSpoken').textContent = '';
 			$('openBtn').href = '#';
 			show(gInfo.state === 'error' ? 'stateError' : 'stateLanding');
 		}
@@ -434,6 +440,7 @@ const FAM = (function () {
 
 	function copyFeedback(ok) {
 		setText('copyBtnLabel', t(ok ? 'copied' : 'copyFailed'));
+		setText('copyStatus', t(ok ? 'copied' : 'copyFailed'));
 		$('copyBtn').classList.toggle('done', ok);
 		if (!ok) {
 			/* select the code so it can be copied by hand */
@@ -441,7 +448,7 @@ const FAM = (function () {
 				var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r); } catch (e) { }
 		}
 		clearTimeout(copyTimer);
-		copyTimer = setTimeout(function () { setText('copyBtnLabel', t('copy')); $('copyBtn').classList.remove('done'); }, 2200);
+		copyTimer = setTimeout(function () { setText('copyBtnLabel', t('copy')); setText('copyStatus', ''); $('copyBtn').classList.remove('done'); }, 2200);
 	}
 
 	$('copyBtn').addEventListener('click', function () {
@@ -461,22 +468,6 @@ const FAM = (function () {
 			try { localStorage.setItem('lang', lang); } catch (e) { }
 			render();
 		});
-	});
-
-	/* An installed app too old for family links (or none at all) opens nothing: if the page is
-	   still visible a moment after the tap, point at the steps and the store link. */
-	$('openBtn').addEventListener('click', function () {
-		if (gInfo.state !== 'invite') return;
-		var left = false;
-		var onHide = function () { if (document.hidden) left = true; };
-		document.addEventListener('visibilitychange', onHide);
-		setTimeout(function () {
-			document.removeEventListener('visibilitychange', onHide);
-			if (left || document.hidden) return;
-			var steps = $('steps');
-			steps.classList.add('nudge');
-			try { steps.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) { steps.scrollIntoView(); }
-		}, 1600);
 	});
 
 	window.addEventListener('hashchange', load);
